@@ -82,7 +82,7 @@ const turnoCrupier = (puntosMinimos) => {
         imgCarta.src = `assets/cartas/${carta}.png`;
         imgCarta.classList.add('carta');
         cartasCrupier.append(imgCarta);
-        if (puntosMinimos > 21) {
+        if ((puntosMinimos > 21) && puntosCrupier <= 18) {
             break;
         }
 
@@ -98,7 +98,10 @@ const turnoCrupier = (puntosMinimos) => {
             alert('GANASTE');
         } else if ((puntosCrupier > puntosMinimos) && puntosCrupier <= 21) {
             alert('CRUPIER GANA');
+        } else if ((puntosMinimos <= 21) && puntosCrupier < puntosMinimos) {
+            alert('GANASTE');
         }
+
     }, 90);
 }
 
