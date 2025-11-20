@@ -73,21 +73,24 @@ const valorCarta = (carta) => {
 
 // Turno Crupier
 const turnoCrupier = (puntosMinimos) => {
-    do {
-        const carta = pedirCarta();
-        puntosCrupier = puntosCrupier + valorCarta(carta);
-        puntosHTML[1].innerText = puntosCrupier;
+    setTimeout(() => {
+        do {
+            const carta = pedirCarta();
+            puntosCrupier = puntosCrupier + valorCarta(carta);
+            puntosHTML[1].innerText = puntosCrupier;
 
-        const imgCarta = document.createElement('img');
-        imgCarta.src = `assets/cartas/${carta}.png`;
-        imgCarta.classList.add('carta');
-        cartasCrupier.append(imgCarta);
-        if ((puntosMinimos > 21) && puntosCrupier >= 18) {
-            break;
-        }
+            const imgCarta = document.createElement('img');
+            imgCarta.src = `assets/cartas/${carta}.png`;
+            imgCarta.classList.add('carta');
+            cartasCrupier.append(imgCarta);
 
-        // condicion while anterior: (puntosCrupier < puntosMinimos) && puntosMinimos <= 21
-    } while (puntosCrupier < 18 && puntosCrupier <= 21);
+            if ((puntosMinimos > 21) && puntosCrupier >= 18) {
+                break;
+            }
+
+            // condicion while anterior: (puntosCrupier < puntosMinimos) && puntosMinimos <= 21
+        } while (puntosCrupier < 18 && puntosCrupier <= 21);
+    }, 250);
 
     setTimeout(() => {
         if (puntosCrupier === puntosMinimos) {
@@ -101,8 +104,8 @@ const turnoCrupier = (puntosMinimos) => {
         } else if ((puntosMinimos <= 21) && puntosCrupier < puntosMinimos) {
             alert('GANASTE');
         }
+    }, 650);
 
-    }, 90);
 }
 
 
