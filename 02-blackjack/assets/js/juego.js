@@ -82,7 +82,7 @@ const turnoCrupier = (puntosMinimos) => {
         imgCarta.src = `assets/cartas/${carta}.png`;
         imgCarta.classList.add('carta');
         cartasCrupier.append(imgCarta);
-        if ((puntosMinimos > 21) && puntosCrupier <= 18) {
+        if ((puntosMinimos > 21) && puntosCrupier >= 18) {
             break;
         }
 
@@ -92,8 +92,8 @@ const turnoCrupier = (puntosMinimos) => {
     setTimeout(() => {
         if (puntosCrupier === puntosMinimos) {
             alert('EMPATE');
-        } else if (puntosMinimos > 21) {
-            alert('CRUPIER GANA');
+        } else if ((puntosMinimos > 21) && puntosCrupier >= 18) {
+            alert('CASA GANA');
         } else if (puntosCrupier > 21) {
             alert('GANASTE');
         } else if ((puntosCrupier > puntosMinimos) && puntosCrupier <= 21) {
@@ -132,7 +132,9 @@ btnPedir.addEventListener('click', () => {
 btnHold.addEventListener('click', () => {
     btnPedir.disabled = true;
     btnHold.disabled = true;
-    turnoCrupier(puntosJugador);
+    setTimeout(() => {
+        turnoCrupier(puntosJugador);
+    }, 70)
 });
 
 btnNuevo.addEventListener('click', () => {
