@@ -15,6 +15,9 @@
 
     let puntosJugador = 0;
     let puntosCrupier = 0;
+    let partidasGanadasGlobal = 0;
+    let partidasEmpatadasGlobal = 0;
+    let partidasPerdidasGlobal = 0;
 
     // Referencias HTML
     const btnPedir = document.querySelector('#btnPedir');
@@ -23,7 +26,6 @@
     const cartasJugador = document.querySelector('#jugador-cartas');
     const cartasCrupier = document.querySelector('#crupier-cartas');
     const puntosHTML = document.querySelectorAll('small');
-
 
     const crearDeck = () => {
 
@@ -79,7 +81,7 @@
             do {
                 const carta = pedirCarta();
                 puntosCrupier = puntosCrupier + valorCarta(carta);
-                puntosHTML[1].innerText = puntosCrupier;
+                puntosHTML[4].innerText = puntosCrupier;
 
                 const imgCarta = document.createElement('img');
                 imgCarta.src = `assets/cartas/${carta}.png`;
@@ -97,19 +99,28 @@
         setTimeout(() => {
             if (puntosCrupier === puntosMinimos) {
                 alert('EMPATE');
+                partidasEmpatadasGlobal += 1;
+                puntosHTML[2].innerText = partidasEmpatadasGlobal;
             } else if ((puntosMinimos > 21) && puntosCrupier >= 18) {
                 alert('CASA GANA');
+                partidasPerdidasGlobal += 1;
+                puntosHTML[3].innerText = partidasPerdidasGlobal;
             } else if (puntosCrupier > 21) {
                 alert('GANASTE');
+                partidasGanadasGlobal += 1;
+                puntosHTML[1].innerText = partidasGanadasGlobal;
             } else if ((puntosCrupier > puntosMinimos) && puntosCrupier <= 21) {
                 alert('CRUPIER GANA');
+                partidasPerdidasGlobal += 1;
+                puntosHTML[3].innerText = partidasPerdidasGlobal;
             } else if ((puntosMinimos <= 21) && puntosCrupier < puntosMinimos) {
                 alert('GANASTE');
+                partidasGanadasGlobal += 1;
+                puntosHTML[1].innerText = partidasGanadasGlobal;
             }
         }, 650);
 
     }
-
 
     // Eventos
     // Esto es un callback () => {}
@@ -148,7 +159,7 @@
         puntosCrupier = 0;
         puntosJugador = 0;
         puntosHTML[0].innerText = 0;
-        puntosHTML[1].innerText = 0;
+        puntosHTML[4].innerText = 0;
         cartasCrupier.innerHTML = '';
         cartasJugador.innerHTML = '';
         btnPedir.disabled = false;
